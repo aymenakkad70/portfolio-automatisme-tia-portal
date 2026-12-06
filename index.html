@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aymen AKKAD | Portfolio Automatisme Industriel</title>
+<meta name="description" content="Portfolio d'Aymen AKKAD : automatisme industriel Siemens TIA Portal (S7-1200, S7-1500, LADDER, SCL, GRAPH, WinCC) et génie logiciel. Recherche d'alternance en France.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F8FAFC;--card:#FFFFFF;--line:#E2E8F0;--ink:#0F172A;--muted:#475569;--soft:#64748B;--blue:#0F4C81;--teal:#009999;--blue-50:#EEF4FA;--teal-50:#E6F5F5;--radius:14px;--mono:'JetBrains Mono',ui-monospace,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+.mono{font-family:var(--mono)}
+/* nav */
+header{position:sticky;top:0;z-index:50;background:rgba(248,250,252,.88);backdrop-filter:saturate(180%) blur(10px);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;height:68px;gap:20px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.01em}
+.brand .mark{width:30px;height:30px;border-radius:8px;background:var(--blue);color:#fff;display:grid;place-items:center;font-family:var(--mono);font-size:13px;font-weight:600}
+.links{display:flex;gap:26px;font-size:14.5px;color:var(--muted);font-weight:500}
+.links a:hover{color:var(--blue)}
+.right{display:flex;align-items:center;gap:12px}
+.lang{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;font-family:var(--mono);font-size:12.5px;background:#fff}
+.lang button{border:0;background:transparent;padding:6px 10px;cursor:pointer;color:var(--soft);font:inherit}
+.lang button.on{background:var(--blue);color:#fff}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:9px;font-weight:600;font-size:14.5px;border:1px solid transparent;cursor:pointer;transition:.15s;font-family:inherit}
+.btn-primary{background:var(--blue);color:#fff}
+.btn-primary:hover{background:#0b3a63}
+.btn-ghost{background:#fff;border-color:var(--line);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--blue);color:var(--blue)}
+.btn-sm{padding:8px 14px;font-size:13.5px}
+.burger{display:none;border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 10px;cursor:pointer}
+/* hero */
+.hero{padding:96px 0 72px;border-bottom:1px solid var(--line);background:radial-gradient(1200px 400px at 85% -10%,var(--teal-50),transparent 60%),radial-gradient(900px 380px at -10% 0%,var(--blue-50),transparent 60%)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12.5px;letter-spacing:.02em;color:var(--blue);background:#fff;border:1px solid var(--line);padding:6px 12px;border-radius:99px}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--teal);display:inline-block}
+h1{font-size:clamp(34px,5vw,58px);line-height:1.08;letter-spacing:-.025em;font-weight:800;margin:22px 0 20px;max-width:900px}
+h1 em{font-style:normal;color:var(--blue)}
+.lead{font-size:18.5px;color:var(--muted);max-width:720px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.stack{display:flex;flex-wrap:wrap;gap:8px;margin-top:40px}
+.chip{font-family:var(--mono);font-size:12.5px;color:var(--muted);background:#fff;border:1px solid var(--line);padding:5px 10px;border-radius:6px}
+/* sections */
+section{padding:88px 0;border-bottom:1px solid var(--line)}
+.kicker{font-family:var(--mono);font-size:12.5px;color:var(--teal);letter-spacing:.06em;text-transform:uppercase;font-weight:600}
+h2{font-size:clamp(28px,3.4vw,38px);letter-spacing:-.02em;line-height:1.15;margin:10px 0 14px;font-weight:750}
+.intro{color:var(--muted);max-width:720px;font-size:17px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:44px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+.pillar .num{font-family:var(--mono);font-size:13px;color:var(--teal);font-weight:600}
+.pillar h3{font-size:20px;margin:10px 0 10px;letter-spacing:-.01em}
+.pillar p{color:var(--muted);font-size:15px}
+.pillar ul{list-style:none;margin-top:16px;display:flex;flex-wrap:wrap;gap:6px}
+.pillar li{font-family:var(--mono);font-size:12px;background:var(--blue-50);color:var(--blue);padding:4px 8px;border-radius:5px}
+/* approach */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:44px;border:1px solid var(--line);border-radius:var(--radius);background:#fff;overflow:hidden}
+.step{padding:28px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.step:nth-child(3n){border-right:0}
+.step:nth-last-child(-n+3){border-bottom:0}
+.step .n{font-family:var(--mono);font-size:28px;font-weight:600;color:var(--blue)}
+.step h3{font-size:17px;margin:8px 0 6px}
+.step p{color:var(--muted);font-size:14.5px}
+/* projects */
+.projects{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px}
+.proj{display:flex;flex-direction:column;padding:0;overflow:hidden}
+.proj .media{aspect-ratio:16/9;background:#0F172A;position:relative;border-bottom:1px solid var(--line)}
+.proj video{width:100%;height:100%;object-fit:cover;display:block}
+.proj .placeholder{position:absolute;inset:0;display:grid;place-items:center;color:#94A3B8;font-family:var(--mono);font-size:13px;text-align:center;padding:20px;background:repeating-linear-gradient(135deg,#0F172A 0 14px,#111c33 14px 28px)}
+.proj .body{padding:24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-family:var(--mono);font-size:11.5px;padding:3px 8px;border-radius:5px;border:1px solid var(--line);color:var(--muted)}
+.tag.dom{background:var(--teal-50);border-color:transparent;color:#00706f}
+.tag.wip{background:#FEF3C7;border-color:transparent;color:#92400E}
+.proj h3{font-size:19px;letter-spacing:-.01em}
+.proj p{color:var(--muted);font-size:14.5px}
+.proj .meta{font-family:var(--mono);font-size:12px;color:var(--soft)}
+.proj .actions{margin-top:auto;padding-top:8px;display:flex;gap:8px;flex-wrap:wrap}
+.linkarrow{color:var(--blue);font-weight:600;font-size:14.5px;background:none;border:0;cursor:pointer;font-family:inherit;padding:0}
+.linkarrow:hover{text-decoration:underline}
+/* profile */
+.profile{display:grid;grid-template-columns:320px 1fr;gap:48px;align-items:start;margin-top:44px}
+.avatar{aspect-ratio:1;border-radius:var(--radius);background:linear-gradient(135deg,var(--blue),var(--teal));display:grid;place-items:center;color:#fff;font-size:84px;font-weight:800;letter-spacing:-.04em}
+.facts{margin-top:18px;display:grid;gap:10px}
+.fact{display:flex;justify-content:space-between;gap:12px;font-size:14px;border-bottom:1px dashed var(--line);padding-bottom:8px}
+.fact span:first-child{color:var(--soft)}
+.fact span:last-child{font-weight:600;text-align:right}
+.edu{display:grid;gap:14px;margin:22px 0}
+.edu .card{padding:20px 22px}
+.edu h4{font-size:16px}
+.edu .when{font-family:var(--mono);font-size:12.5px;color:var(--teal);margin-top:2px}
+.edu p{color:var(--muted);font-size:14.5px;margin-top:6px}
+/* contact */
+.contact{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;margin-top:40px}
+.contact .card h3{font-size:22px;margin-bottom:8px}
+.mailbox{display:flex;align-items:center;gap:10px;margin-top:18px;border:1px solid var(--line);border-radius:10px;padding:8px 8px 8px 14px;background:var(--bg)}
+.mailbox code{font-family:var(--mono);font-size:15px;flex:1;overflow:hidden;text-overflow:ellipsis}
+.list a{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--line);font-weight:600}
+.list a:last-child{border-bottom:0}
+.list a span:last-child{color:var(--blue);font-family:var(--mono);font-size:13px;font-weight:500}
+footer{padding:36px 0;color:var(--soft);font-size:13.5px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(15,23,42,.6);display:none;z-index:100;padding:32px 16px;overflow:auto}
+.modal.open{display:block}
+.sheet{max-width:1040px;margin:0 auto;background:#fff;border-radius:16px;border:1px solid var(--line);overflow:hidden}
+.sheet-head{display:flex;justify-content:space-between;align-items:center;padding:20px 26px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:2}
+.sheet-head h3{font-size:20px}
+.close{border:1px solid var(--line);background:#fff;border-radius:8px;width:36px;height:36px;cursor:pointer;font-size:18px}
+.sheet-body{padding:26px}
+.sheet-body h4{font-size:15px;margin:26px 0 10px;font-family:var(--mono);color:var(--teal);text-transform:uppercase;letter-spacing:.05em}
+.sheet-body h4:first-child{margin-top:0}
+.sheet-body p,.sheet-body li{color:var(--muted);font-size:15px}
+.sheet-body ul{padding-left:20px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font-weight:600;background:var(--bg)}
+td code,pre{font-family:var(--mono);font-size:12.5px}
+pre{background:#0F172A;color:#E2E8F0;padding:18px;border-radius:10px;overflow:auto;line-height:1.55}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.gallery figure{border:1px solid var(--line);border-radius:10px;overflow:hidden;cursor:zoom-in;background:var(--bg)}
+.gallery img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top left;display:block}
+.gallery figcaption{font-family:var(--mono);font-size:11.5px;padding:8px 10px;color:var(--muted)}
+.lightbox{position:fixed;inset:0;background:rgba(2,6,23,.92);display:none;z-index:200;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+.lightbox.open{display:flex}
+.lightbox img{max-width:100%;max-height:100%;border-radius:8px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:10px 16px;border-radius:8px;font-size:14px;opacity:0;transition:.25s;pointer-events:none;z-index:300}
+.toast.show{opacity:1;transform:translateX(-50%)}
+[data-lang-en]{display:none}
+html[lang=en] [data-lang-fr]{display:none}
+html[lang=en] [data-lang-en]{display:revert}
+@media (max-width:960px){.links{display:none}.links.open{display:flex;position:absolute;top:68px;left:0;right:0;flex-direction:column;background:#fff;padding:18px 28px;border-bottom:1px solid var(--line)}.burger{display:block}.grid3,.projects{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.step{border-right:0!important;border-bottom:1px solid var(--line)!important}.step:last-child{border-bottom:0!important}.profile,.contact{grid-template-columns:1fr}.right .btn{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <nav>
+      <a href="#top" class="brand"><span class="mark">AA</span>Aymen AKKAD</a>
+      <div class="links" id="links">
+        <a href="#profil"><span data-lang-fr>À propos</span><span data-lang-en>About</span></a>
+        <a href="#piliers"><span data-lang-fr>Piliers</span><span data-lang-en>Pillars</span></a>
+        <a href="#approche"><span data-lang-fr>Approche</span><span data-lang-en>Approach</span></a>
+        <a href="#projets"><span data-lang-fr>Projets</span><span data-lang-en>Projects</span></a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="right">
+        <div class="lang" role="group" aria-label="Langue">
+          <button id="b-fr" class="on" onclick="setLang('fr')">FR</button>
+          <button id="b-en" onclick="setLang('en')">EN</button>
+        </div>
+        <a class="btn btn-primary btn-sm" href="#contact"><span data-lang-fr>Me contacter</span><span data-lang-en>Contact me</span></a>
+        <button class="burger" onclick="document.getElementById('links').classList.toggle('open')" aria-label="Menu">☰</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<div class="hero">
+  <div class="wrap">
+    <span class="eyebrow"><i></i><span data-lang-fr>Candidat alternance : Automatisme et Informatique Industrielle (France)</span><span data-lang-en>Apprenticeship candidate: Industrial Automation and Computing (France)</span></span>
+    <h1><span data-lang-fr>Automatisme industriel <em>Siemens</em> et génie logiciel, réunis dans un même profil.</span><span data-lang-en>Industrial automation with <em>Siemens</em> and software engineering, in one profile.</span></h1>
+    <p class="lead"><span data-lang-fr>Technicien spécialisé en Mécatronique en formation (OFPPT) et étudiant en dernière année de Bachelor of Science en Computer Science (University of the People). Je conçois, programme et valide des automatismes sous TIA Portal, de l'analyse fonctionnelle à la mise en service virtuelle.</span><span data-lang-en>Mechatronics technician in training (OFPPT) and final-year Bachelor of Science in Computer Science student (University of the People). I design, program and validate PLC applications in TIA Portal, from functional analysis to virtual commissioning.</span></p>
+    <div class="cta">
+      <a class="btn btn-primary" href="#projets"><span data-lang-fr>Explorer les 3 projets</span><span data-lang-en>Explore the 3 projects</span> →</a>
+      <a class="btn btn-ghost" href="https://www.linkedin.com/in/aymen-akkad" target="_blank" rel="noopener"><span data-lang-fr>Profil LinkedIn</span><span data-lang-en>LinkedIn profile</span></a>
+    </div>
+    <div class="stack">
+      <span class="chip">TIA Portal V20</span><span class="chip">S7-1200</span><span class="chip">S7-1500</span><span class="chip">LADDER</span><span class="chip">SCL</span><span class="chip">GRAPH</span><span class="chip">WinCC</span><span class="chip">PLCSIM</span><span class="chip">PID_Compact</span><span class="chip">SOLIDWORKS</span>
+    </div>
+  </div>
+</div>
+
+<section id="piliers">
+  <div class="wrap">
+    <div class="kicker"><span data-lang-fr>Compétences</span><span data-lang-en>Skills</span></div>
+    <h2><span data-lang-fr>Trois piliers d'ingénierie</span><span data-lang-en>Three engineering pillars</span></h2>
+    <p class="intro"><span data-lang-fr>Une approche bureau d'études : chaque projet couvre la commande, la supervision et la validation logicielle.</span><span data-lang-en>An engineering-office approach: every project covers control, supervision and software validation.</span></p>
+    <div class="grid3">
+      <div class="card pillar"><div class="num">01</div>
+        <h3><span data-lang-fr>Automatisme et contrôle-commande</span><span data-lang-en>Automation and control</span></h3>
+        <p><span data-lang-fr>Programmation API Siemens S7-1200 et S7-1500 en LADDER, SCL et Grafcet (GRAPH, IEC 60848), avec gestion des modes de marche GEMMA et de la sécurité pupitre.</span><span data-lang-en>Siemens S7-1200 and S7-1500 PLC programming in LADDER, SCL and SFC (GRAPH, IEC 60848), with GEMMA operating modes and operator-panel safety.</span></p>
+        <ul><li>LADDER</li><li>SCL</li><li>GRAPH</li><li>GEMMA</li></ul></div>
+      <div class="card pillar"><div class="num">02</div>
+        <h3><span data-lang-fr>Supervision et régulation</span><span data-lang-en>Supervision and control loops</span></h3>
+        <p><span data-lang-fr>Interfaces opérateur WinCC, traitement analogique (NORM_X, SCALE_X) et régulation en boucle fermée avec PID_Compact.</span><span data-lang-en>WinCC operator interfaces, analog processing (NORM_X, SCALE_X) and closed-loop control with PID_Compact.</span></p>
+        <ul><li>WinCC</li><li>PID_Compact</li><li>NORM_X</li><li>SCALE_X</li></ul></div>
+      <div class="card pillar"><div class="num">03</div>
+        <h3><span data-lang-fr>Mise en service virtuelle et génie logiciel</span><span data-lang-en>Virtual commissioning and software</span></h3>
+        <p><span data-lang-fr>Jumeaux numériques en SCL et S7-PLCSIM, architecture modulaire OB / FB / FC / DB, diagnostic en ligne et bonnes pratiques logicielles.</span><span data-lang-en>Digital twins in SCL with S7-PLCSIM, modular OB / FB / FC / DB architecture, online diagnostics and software best practices.</span></p>
+        <ul><li>PLCSIM</li><li>Digital twin</li><li>OB/FB/FC/DB</li><li>Git</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="approche">
+  <div class="wrap">
+    <div class="kicker"><span data-lang-fr>Méthode</span><span data-lang-en>Method</span></div>
+    <h2><span data-lang-fr>Approche d'ingénierie en 6 étapes</span><span data-lang-en>A 6-step engineering approach</span></h2>
+    <p class="intro"><span data-lang-fr>La même démarche, appliquée à chaque projet du portfolio.</span><span data-lang-en>The same process, applied to every project in this portfolio.</span></p>
+    <div class="steps">
+      <div class="step"><div class="n">01</div><h3><span data-lang-fr>Analyse fonctionnelle</span><span data-lang-en>Functional analysis</span></h3><p><span data-lang-fr>Cahier des charges, exigences numérotées, critères de validation.</span><span data-lang-en>Specifications, numbered requirements, acceptance criteria.</span></p></div>
+      <div class="step"><div class="n">02</div><h3><span data-lang-fr>Architecture matérielle et E/S</span><span data-lang-en>Hardware and I/O</span></h3><p><span data-lang-fr>Choix de la CPU, réseau PROFINET, table des variables commentée.</span><span data-lang-en>CPU selection, PROFINET network, commented tag table.</span></p></div>
+      <div class="step"><div class="n">03</div><h3><span data-lang-fr>Structuration modulaire</span><span data-lang-en>Modular structure</span></h3><p><span data-lang-fr>OB1 sans code métier, FC et FB avec DB d'instance.</span><span data-lang-en>OB1 without process logic, FCs and FBs with instance DBs.</span></p></div>
+      <div class="step"><div class="n">04</div><h3><span data-lang-fr>Programmation Grafcet et sécurité</span><span data-lang-en>SFC programming and safety</span></h3><p><span data-lang-fr>Séquences, arrêt d'urgence, réarmement, modes de marche.</span><span data-lang-en>Sequences, emergency stop, reset, operating modes.</span></p></div>
+      <div class="step"><div class="n">05</div><h3><span data-lang-fr>Mise en service virtuelle</span><span data-lang-en>Virtual commissioning</span></h3><p><span data-lang-fr>Jumeau numérique et S7-PLCSIM pour tester sans matériel.</span><span data-lang-en>Digital twin and S7-PLCSIM to test without hardware.</span></p></div>
+      <div class="step"><div class="n">06</div><h3><span data-lang-fr>Validation et supervision IHM</span><span data-lang-en>Validation and HMI</span></h3><p><span data-lang-fr>Tests de chaque exigence, visualisation en ligne, IHM WinCC.</span><span data-lang-en>Test of every requirement, online monitoring, WinCC HMI.</span></p></div>
+    </div>
+  </div>
+</section>
+
+<section id="projets">
+  <div class="wrap">
+    <div class="kicker"><span data-lang-fr>Réalisations</span><span data-lang-en>Work</span></div>
+    <h2><span data-lang-fr>Projets d'automatisme</span><span data-lang-en>Automation projects</span></h2>
+    <p class="intro"><span data-lang-fr>Trois projets progressifs, de la logique combinatoire à la régulation supervisée. Code source, captures et vidéos sur GitHub.</span><span data-lang-en>Three progressive projects, from combinational logic to supervised process control. Source code, screenshots and videos on GitHub.</span></p>
+    <div class="projects">
+      <article class="card proj">
+        <div class="media"><video src="Projet_01_Tri_Hauteur/media/demo_projet_01.mp4" controls muted loop playsinline preload="metadata" poster="Projet_01_Tri_Hauteur/media/04_monitoring_online.png"></video></div>
+        <div class="body">
+          <div class="tags"><span class="tag dom"><span data-lang-fr>Tri industriel</span><span data-lang-en>Industrial sorting</span></span><span class="tag"><span data-lang-fr>Projet technique / Simulation industrielle</span><span data-lang-en>Technical project / Industrial simulation</span></span></div>
+          <h3><span data-lang-fr>01. Ligne de tri par hauteur</span><span data-lang-en>01. Height sorting line</span></h3>
+          <p><span data-lang-fr>Détection pièces hautes et basses, aiguillage gauche ou droite, comptage CTU, pupitre complet avec arrêt d'urgence et réarmement.</span><span data-lang-en>High and low part detection, left or right diversion, CTU counting, full operator panel with emergency stop and reset.</span></p>
+          <div class="meta">S7-1200 · LADDER · SCL · PLCSIM</div>
+          <div class="actions">
+            <button class="linkarrow" onclick="openModal('m1')"><span data-lang-fr>Voir l'architecture et les 5 captures</span><span data-lang-en>See architecture and 5 screenshots</span> →</button>
+          </div>
+        </div>
+      </article>
+      <article class="card proj">
+        <div class="media"><div class="placeholder"><span><span data-lang-fr>Vidéo à venir</span><span data-lang-en>Video coming soon</span><br>GRAPH · GEMMA</span></div></div>
+        <div class="body">
+          <div class="tags"><span class="tag dom"><span data-lang-fr>Assemblage séquentiel</span><span data-lang-en>Sequential assembly</span></span><span class="tag wip"><span data-lang-fr>En cours</span><span data-lang-en>In progress</span></span></div>
+          <h3><span data-lang-fr>02. Station d'assemblage</span><span data-lang-en>02. Assembly station</span></h3>
+          <p><span data-lang-fr>Grafcet en langage GRAPH pour la prise et la pose de couvercles (axes X/Z, ventouse), modes Auto, Manu, Initialisation et AU selon le GEMMA.</span><span data-lang-en>GRAPH sequence for lid pick and place (X/Z axes, suction cup), Auto, Manual, Init and E-stop modes based on GEMMA.</span></p>
+          <div class="meta">S7-1500 · GRAPH · LADDER · SCL</div>
+        </div>
+      </article>
+      <article class="card proj">
+        <div class="media"><div class="placeholder"><span><span data-lang-fr>Vidéo à venir</span><span data-lang-en>Video coming soon</span><br>PID · WinCC</span></div></div>
+        <div class="body">
+          <div class="tags"><span class="tag dom"><span data-lang-fr>Régulation et supervision</span><span data-lang-en>Control and supervision</span></span><span class="tag wip"><span data-lang-fr>En cours</span><span data-lang-en>In progress</span></span></div>
+          <h3><span data-lang-fr>03. Régulation de niveau supervisée</span><span data-lang-en>03. Supervised level control</span></h3>
+          <p><span data-lang-fr>Mise à l'échelle analogique NORM_X / SCALE_X, boucle PID_Compact contre une perturbation de vidange, IHM WinCC avec consigne, voyants et courbe.</span><span data-lang-en>Analog scaling with NORM_X / SCALE_X, PID_Compact loop against a drain disturbance, WinCC HMI with setpoint, indicators and trend.</span></p>
+          <div class="meta">S7-1500 · SCL · PID_Compact · WinCC</div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="profil">
+  <div class="wrap">
+    <div class="kicker"><span data-lang-fr>Profil du candidat</span><span data-lang-en>Candidate profile</span></div>
+    <div class="profile">
+      <div>
+        <div class="avatar">AA</div>
+        <div class="facts">
+          <div class="fact"><span><span data-lang-fr>Recherche</span><span data-lang-en>Looking for</span></span><span><span data-lang-fr>Alternance en France</span><span data-lang-en>Apprenticeship in France</span></span></div>
+          <div class="fact"><span><span data-lang-fr>Domaine</span><span data-lang-en>Field</span></span><span><span data-lang-fr>Automatisme / Info. industrielle</span><span data-lang-en>Automation / Industrial IT</span></span></div>
+          <div class="fact"><span><span data-lang-fr>Basé à</span><span data-lang-en>Based in</span></span><span>Casablanca, Maroc</span></div>
+          <div class="fact"><span><span data-lang-fr>Mobilité</span><span data-lang-en>Mobility</span></span><span><span data-lang-fr>Toute la France</span><span data-lang-en>Anywhere in France</span></span></div>
+        </div>
+      </div>
+      <div>
+        <h2>Aymen AKKAD</h2>
+        <p class="intro"><span data-lang-fr>Stagiaire Technicien Spécialisé en Mécatronique à l'OFPPT et étudiant Senior en B.S. Computer Science à University of the People. Mon double parcours relie le terrain (mécanique, électricité, électronique, automatisme, robotique) et le logiciel (structures de données, génie logiciel, architecture des systèmes). Je cherche une alternance en automatisme ou informatique industrielle en France pour mettre ces deux compétences au service de la production.</span><span data-lang-en>Mechatronics technician trainee at OFPPT and Senior B.S. Computer Science student at University of the People. My dual background links the shop floor (mechanics, electrical, electronics, automation, robotics) with software (data structures, software engineering, systems architecture). I am looking for an apprenticeship in automation or industrial computing in France to apply both skill sets to production.</span></p>
+        <div class="edu">
+          <div class="card"><h4><span data-lang-fr>Diplôme de Technicien Spécialisé, Mécatronique</span><span data-lang-en>Specialized Technician Diploma, Mechatronics</span></h4><div class="when">OFPPT ISTA 3ER Casablanca · 2025 - 2027 · Bac+2</div><p><span data-lang-fr>Intégration des systèmes automatisés : mécanique, électricité, électronique, automatisme, robotique, CAO (SOLIDWORKS).</span><span data-lang-en>Automated systems integration: mechanics, electrical, electronics, automation, robotics, CAD (SOLIDWORKS).</span></p></div>
+          <div class="card"><h4>Bachelor of Science, Computer Science</h4><div class="when">University of the People · <span data-lang-fr>fin prévue en 2027</span><span data-lang-en>expected 2027</span></div><p><span data-lang-fr>Structures de données et algorithmes, génie logiciel, systèmes d'exploitation, électronique numérique, architecture des ordinateurs, bases de données, programmation orientée objet, développement web.</span><span data-lang-en>Data structures and algorithms, software engineering, operating systems, digital electronics, computer architecture, databases, object-oriented programming, web development.</span></p></div>
+        </div>
+        <div class="cta" style="margin-top:8px">
+          <a class="btn btn-primary" href="https://www.linkedin.com/in/aymen-akkad" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn btn-ghost" href="https://github.com/aymenakkad70" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="border-bottom:0">
+  <div class="wrap">
+    <div class="kicker">Contact</div>
+    <h2><span data-lang-fr>Un poste en alternance à pourvoir ? Parlons-en.</span><span data-lang-en>Have an apprenticeship opening? Let's talk.</span></h2>
+    <div class="contact">
+      <div class="card">
+        <h3><span data-lang-fr>Écrivez-moi</span><span data-lang-en>Write to me</span></h3>
+        <p class="intro" style="font-size:15.5px"><span data-lang-fr>Je recherche une alternance en automatisme et informatique industrielle, partout en France.</span><span data-lang-en>I am looking for an apprenticeship in industrial automation and computing, anywhere in France.</span></p>
+        <div class="mailbox"><code id="mail">akkadaymen19@gmail.com</code><button class="btn btn-primary btn-sm" onclick="copyMail()"><span data-lang-fr>Copier l'email</span><span data-lang-en>Copy email</span></button></div>
+      </div>
+      <div class="card list">
+        <a href="mailto:akkadaymen19@gmail.com"><span>Email</span><span>akkadaymen19@gmail.com</span></a>
+        <a href="https://www.linkedin.com/in/aymen-akkad" target="_blank" rel="noopener"><span>LinkedIn</span><span>/in/aymen-akkad →</span></a>
+        <a href="https://github.com/aymenakkad70" target="_blank" rel="noopener"><span>GitHub</span><span>@aymenakkad70 →</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Aymen AKKAD · <span data-lang-fr>Portfolio Automatisme Industriel</span><span data-lang-en>Industrial Automation Portfolio</span></span>
+    <span class="mono">TIA Portal · S7-1200 · S7-1500 · PLCSIM</span>
+  </div>
+</footer>
+
+<!-- Modal projet 1 -->
+<div class="modal" id="m1" onclick="if(event.target===this)closeModal('m1')">
+  <div class="sheet">
+    <div class="sheet-head"><h3><span data-lang-fr>Projet 01 : Ligne de tri par hauteur</span><span data-lang-en>Project 01: Height sorting line</span></h3><button class="close" onclick="closeModal('m1')" aria-label="Fermer">×</button></div>
+    <div class="sheet-body">
+      <h4><span data-lang-fr>Cahier des charges</span><span data-lang-en>Requirements</span></h4>
+      <table>
+        <tr><th>N°</th><th><span data-lang-fr>Exigence</span><span data-lang-en>Requirement</span></th></tr>
+        <tr><td>E1</td><td><span data-lang-fr>Pièce haute (B1 et B2 actifs) vers le convoyeur gauche, vérin Q100.2</span><span data-lang-en>High part (B1 and B2 active) to the left conveyor, cylinder Q100.2</span></td></tr>
+        <tr><td>E2</td><td><span data-lang-fr>Pièce basse (B1 seul) vers le convoyeur droit, vérin Q100.3</span><span data-lang-en>Low part (B1 only) to the right conveyor, cylinder Q100.3</span></td></tr>
+        <tr><td>E3</td><td><span data-lang-fr>Comptage des pièces hautes et basses (CTU)</span><span data-lang-en>High and low part counting (CTU)</span></td></tr>
+        <tr><td>E4</td><td><span data-lang-fr>Convoyeur d'entrée arrêté tant que le transfert est occupé</span><span data-lang-en>Infeed conveyor stopped while the transfer is busy</span></td></tr>
+        <tr><td>S1</td><td><span data-lang-fr>Arrêt d'urgence NF : coupure des actionneurs, défaut mémorisé, voyant rouge</span><span data-lang-en>NC emergency stop: outputs off, latched fault, red lamp</span></td></tr>
+        <tr><td>S2</td><td><span data-lang-fr>Réarmement autorisé seulement AU relâché, remise à zéro des compteurs</span><span data-lang-en>Reset allowed only with E-stop released, counters cleared</span></td></tr>
+        <tr><td>S3</td><td><span data-lang-fr>Aucun redémarrage automatique : Réarmement puis Marche</span><span data-lang-en>No automatic restart: Reset then Start</span></td></tr>
+      </table>
+      <h4><span data-lang-fr>Architecture des blocs</span><span data-lang-en>Block architecture</span></h4>
+<pre>OB1  Main (cycle)                  aucun code métier
+ ├── FC1  FC_Securite_Pupitre       LADDER, 5 réseaux
+ └── FB1  FB_Tri_Hauteur  + DB1     LADDER, 11 réseaux
+          ├── CTU_Pieces_Hautes     multi-instance
+          └── CTU_Pieces_Basses     multi-instance
+OB30 OB_Jumeau_Numerique (100 ms)  SCL, simulation uniquement
+ └── FB2 FB_Jumeau_Tri_Hauteur + DB2</pre>
+      <h4><span data-lang-fr>Entrées / sorties principales</span><span data-lang-en>Main I/O</span></h4>
+      <table>
+        <tr><th>Mnémonique</th><th>Adresse</th><th>Description</th></tr>
+        <tr><td><code>Capteur_Hauteur_Basse</code></td><td><code>%I100.1</code></td><td><span data-lang-fr>Capteur bas, détecte toute pièce</span><span data-lang-en>Low sensor, detects every part</span></td></tr>
+        <tr><td><code>Capteur_Hauteur_Haute</code></td><td><code>%I100.2</code></td><td><span data-lang-fr>Capteur haut, pièces hautes uniquement</span><span data-lang-en>High sensor, high parts only</span></td></tr>
+        <tr><td><code>Capteur_Piece_Transfert</code></td><td><code>%I100.3</code></td><td><span data-lang-fr>Pièce sur le transfert à chaînes</span><span data-lang-en>Part on the chain transfer</span></td></tr>
+        <tr><td><code>BP_Marche / BP_Arret</code></td><td><code>%I101.0 / %I101.1</code></td><td><span data-lang-fr>Marche (NO), Arrêt (NF)</span><span data-lang-en>Start (NO), Stop (NC)</span></td></tr>
+        <tr><td><code>BP_Rearmement</code></td><td><code>%I101.2</code></td><td><span data-lang-fr>Réarmement des défauts</span><span data-lang-en>Fault reset</span></td></tr>
+        <tr><td><code>AU_Arret_Urgence</code></td><td><code>%I101.3</code></td><td><span data-lang-fr>Arrêt d'urgence (NF)</span><span data-lang-en>Emergency stop (NC)</span></td></tr>
+        <tr><td><code>Moteur_Convoyeur_Entree</code></td><td><code>%Q100.0</code></td><td><span data-lang-fr>Convoyeur d'alimentation</span><span data-lang-en>Infeed conveyor</span></td></tr>
+        <tr><td><code>Verin_Tri_Gauche / Droite</code></td><td><code>%Q100.2 / %Q100.3</code></td><td><span data-lang-fr>Aiguillage gauche (hautes) / droite (basses)</span><span data-lang-en>Left (high) / right (low) diversion</span></td></tr>
+        <tr><td><code>Voyant_Marche / Defaut / Rearmement</code></td><td><code>%Q100.6 / %Q100.7 / %Q101.0</code></td><td><span data-lang-fr>Voyants vert, rouge, jaune</span><span data-lang-en>Green, red, yellow lamps</span></td></tr>
+      </table>
+      <h4><span data-lang-fr>Captures (cliquer pour agrandir)</span><span data-lang-en>Screenshots (click to zoom)</span></h4>
+      <div class="gallery">
+        <figure onclick="zoom(this)"><img loading="lazy" src="Projet_01_Tri_Hauteur/media/01_config_materielle.png" alt="Configuration matérielle"><figcaption>01_config_materielle</figcaption></figure>
+        <figure onclick="zoom(this)"><img loading="lazy" src="Projet_01_Tri_Hauteur/media/02_table_variables.png" alt="Table des variables"><figcaption>02_table_variables</figcaption></figure>
+        <figure onclick="zoom(this)"><img loading="lazy" src="Projet_01_Tri_Hauteur/media/03_code_ladder.png" alt="Code LADDER"><figcaption>03_code_ladder</figcaption></figure>
+        <figure onclick="zoom(this)"><img loading="lazy" src="Projet_01_Tri_Hauteur/media/04_monitoring_online.png" alt="Visualisation en ligne"><figcaption>04_monitoring_online</figcaption></figure>
+        <figure onclick="zoom(this)"><img loading="lazy" src="Projet_01_Tri_Hauteur/media/05_simulation_plcsim.png" alt="Simulation PLCSIM"><figcaption>05_simulation_plcsim</figcaption></figure>
+      </div>
+      <p style="margin-top:22px"><a class="linkarrow" href="https://github.com/aymenakkad70/portfolio-automatisme-tia-portal/tree/main/Projet_01_Tri_Hauteur" target="_blank" rel="noopener"><span data-lang-fr>Code source et documentation complète sur GitHub</span><span data-lang-en>Full source code and documentation on GitHub</span> →</a></p>
+    </div>
+  </div>
+</div>
+
+<div class="lightbox" id="lb" onclick="this.classList.remove('open')"><img id="lbimg" alt=""></div>
+<div class="toast" id="toast"></div>
+
+<script>
+function setLang(l){
+  document.documentElement.lang=l;
+  document.getElementById('b-fr').classList.toggle('on',l==='fr');
+  document.getElementById('b-en').classList.toggle('on',l==='en');
+  try{localStorage.setItem('lang',l)}catch(e){}
+}
+(function(){var l=null;try{l=localStorage.getItem('lang')}catch(e){} if(!l&&navigator.language&&!navigator.language.startsWith('fr'))l='en'; if(l)setLang(l)})();
+function openModal(id){document.getElementById(id).classList.add('open');document.body.style.overflow='hidden'}
+function closeModal(id){document.getElementById(id).classList.remove('open');document.body.style.overflow=''}
+function zoom(f){var i=f.querySelector('img');document.getElementById('lbimg').src=i.src;document.getElementById('lb').classList.add('open')}
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){document.getElementById('lb').classList.remove('open');document.querySelectorAll('.modal.open').forEach(function(m){closeModal(m.id)})}});
+function toast(t){var el=document.getElementById('toast');el.textContent=t;el.classList.add('show');setTimeout(function(){el.classList.remove('show')},1800)}
+function copyMail(){var m=document.getElementById('mail').textContent;var ok=document.documentElement.lang==='en'?'Email copied':'Email copié';
+  if(navigator.clipboard){navigator.clipboard.writeText(m).then(function(){toast(ok)},function(){fallback()})}else fallback();
+  function fallback(){var t=document.createElement('textarea');t.value=m;document.body.appendChild(t);t.select();try{document.execCommand('copy');toast(ok)}catch(e){}t.remove()}}
+document.querySelectorAll('#links a').forEach(function(a){a.addEventListener('click',function(){document.getElementById('links').classList.remove('open')})});
+</script>
+</body>
+</html>
