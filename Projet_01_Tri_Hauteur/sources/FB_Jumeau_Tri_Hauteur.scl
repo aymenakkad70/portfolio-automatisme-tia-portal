@@ -1,0 +1,107 @@
+FUNCTION_BLOCK "FB_Jumeau_Tri_Hauteur"
+TITLE = 'Jumeau numerique simplifie de la ligne de tri par hauteur'
+{ S7_Optimized_Access := 'TRUE' }
+AUTHOR : 'A_AKKAD'
+VERSION : 1.0
+// Mise en service virtuelle : ce bloc simule le procede (pieces, convoyeurs,
+// transfert a chaines) et ecrit les capteurs %I100.x a partir des sorties API.
+// Il est appele par OB30 (interruption cyclique 100 ms), jamais par OB1.
+// A retirer (ou ne pas charger) sur une installation reelle.
+   VAR_INPUT
+      Actif : Bool := TRUE;   // Active la simulation du procede
+   END_VAR
+
+   VAR
+      PieceSurEntree : Bool;   // Une piece est sur le convoyeur d'alimentation
+      PosEntree : Real;   // Position sur le convoyeur d'alimentation (0..100 %)
+      PieceHaute : Bool;   // Type de la piece en cours (TRUE = haute)
+      SurTransfert : Bool;   // Piece arrivee sur le transfert a chaines
+      PosTransfert : Real;   // Avancement de l'aiguillage (0..100 %)
+      SurGauche : Bool;   // Piece sur le convoyeur d'evacuation gauche
+      PosGauche : Real;   // Position sur le convoyeur gauche (0..100 %)
+      SurDroite : Bool;   // Piece sur le convoyeur d'evacuation droit
+      PosDroite : Real;   // Position sur le convoyeur droit (0..100 %)
+      NumeroPiece : Int;   // Compteur de pieces generees (motif de hauteurs)
+      TempoApparition : TON;   // Delai entre deux pieces
+   END_VAR
+
+   VAR CONSTANT
+      VITESSE_CONVOYEUR : Real := 2.0;   // % par appel (100 ms) -> 5 s par convoyeur
+      VITESSE_TRANSFERT : Real := 5.0;   // % par appel -> 2 s pour l'aiguillage
+   END_VAR
+
+BEGIN
+	IF NOT #Actif THEN
+	    RETURN;
+	END_IF;
+
+	// 1. Apparition d'une nouvelle piece (motif : haute, basse, basse, haute...)
+	#TempoApparition(IN := NOT #PieceSurEntree AND NOT #SurTransfert,
+	                 PT := T#2S);
+	IF #TempoApparition.Q THEN
+	    #NumeroPiece := #NumeroPiece + 1;
+	    #PieceHaute := (#NumeroPiece MOD 4 = 1) OR (#NumeroPiece MOD 4 = 0);
+	    #PieceSurEntree := TRUE;
+	    #PosEntree := 0.0;
+	    #TempoApparition(IN := FALSE, PT := T#2S);
+	END_IF;
+
+	// 2. Convoyeur d'alimentation
+	IF #PieceSurEntree AND "Moteur_Convoyeur_Entree" THEN
+	    #PosEntree := #PosEntree + #VITESSE_CONVOYEUR;
+	END_IF;
+	IF #PieceSurEntree AND #PosEntree >= 100.0 THEN
+	    #PieceSurEntree := FALSE;
+	    #SurTransfert := TRUE;
+	    #PosTransfert := 0.0;
+	END_IF;
+
+	// 3. Transfert a chaines : la piece part du cote commande par l'API
+	IF #SurTransfert THEN
+	    IF "Verin_Tri_Gauche" OR "Verin_Tri_Droite" THEN
+	        #PosTransfert := #PosTransfert + #VITESSE_TRANSFERT;
+	    END_IF;
+	    IF #PosTransfert >= 100.0 THEN
+	        #SurTransfert := FALSE;
+	        IF "Verin_Tri_Gauche" THEN
+	            #SurGauche := TRUE;
+	            #PosGauche := 0.0;
+	        ELSE
+	            #SurDroite := TRUE;
+	            #PosDroite := 0.0;
+	        END_IF;
+	    END_IF;
+	END_IF;
+
+	// 4. Convoyeurs d'evacuation (la piece disparait en bout de ligne)
+	IF #SurGauche AND "Moteur_Convoyeur_Gauche" THEN
+	    #PosGauche := #PosGauche + #VITESSE_CONVOYEUR;
+	END_IF;
+	IF #SurGauche AND #PosGauche >= 100.0 THEN
+	    #SurGauche := FALSE;
+	END_IF;
+	IF #SurDroite AND "Moteur_Convoyeur_Droite" THEN
+	    #PosDroite := #PosDroite + #VITESSE_CONVOYEUR;
+	END_IF;
+	IF #SurDroite AND #PosDroite >= 100.0 THEN
+	    #SurDroite := FALSE;
+	END_IF;
+
+	// 5. Ecriture des capteurs simules (octet %IB100)
+	"Capteur_Presence_Entree" := #PieceSurEntree AND #PosEntree < 15.0;
+	"Capteur_Hauteur_Basse" := #PieceSurEntree AND #PosEntree >= 50.0 AND #PosEntree < 65.0;
+	"Capteur_Hauteur_Haute" := "Capteur_Hauteur_Basse" AND #PieceHaute;
+	"Capteur_Piece_Transfert" := #SurTransfert;
+	"Capteur_Entree_Gauche" := #SurGauche AND #PosGauche < 20.0;
+	"Capteur_Sortie_Gauche" := #SurGauche AND #PosGauche >= 85.0;
+	"Capteur_Entree_Droite" := #SurDroite AND #PosDroite < 20.0;
+	"Capteur_Sortie_Droite" := #SurDroite AND #PosDroite >= 85.0;
+END_FUNCTION_BLOCK
+
+DATA_BLOCK "DB_Jumeau_Tri_Hauteur"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 1.0
+NON_RETAIN
+"FB_Jumeau_Tri_Hauteur"
+BEGIN
+END_DATA_BLOCK
